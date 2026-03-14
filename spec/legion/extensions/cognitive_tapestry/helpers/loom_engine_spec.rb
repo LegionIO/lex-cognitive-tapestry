@@ -150,7 +150,7 @@ RSpec.describe Legion::Extensions::CognitiveTapestry::Helpers::LoomEngine do
   describe '#most_complete' do
     it 'returns tapestries sorted by completeness descending' do
       tap1 = create_tap(name: 'a', pattern: :plain, capacity: 2)
-      tap2 = create_tap(name: 'b', pattern: :twill, capacity: 10)
+      create_tap(name: 'b', pattern: :twill, capacity: 10)
       engine.spin_thread(thread_type: :experience, domain: :x, content: 'c').tap do |t|
         engine.weave(thread_id: t.id, tapestry_id: tap1.id)
       end
