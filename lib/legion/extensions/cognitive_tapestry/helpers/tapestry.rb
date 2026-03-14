@@ -6,7 +6,6 @@ module Legion
       module Helpers
         class Tapestry
           attr_reader :id, :name, :pattern, :capacity, :thread_ids, :created_at
-          attr_accessor :completeness
 
           def initialize(name:, pattern:, capacity: 50)
             validate_pattern!(pattern)
@@ -96,21 +95,21 @@ module Legion
 
           def to_h(threads = [])
             {
-              id:                @id,
-              name:              @name,
-              pattern:           @pattern,
-              capacity:          @capacity,
-              size:              size,
-              completeness:      completeness,
+              id:                 @id,
+              name:               @name,
+              pattern:            @pattern,
+              capacity:           @capacity,
+              size:               size,
+              completeness:       completeness,
               completeness_label: completeness_label,
-              coherence_score:   coherence_score(threads),
-              gap_count:         gap_count,
-              full:              full?,
-              empty:             empty?,
-              fraying:           fraying?(threads),
-              masterwork:        masterwork?(threads),
-              thread_ids:        @thread_ids.dup,
-              created_at:        @created_at
+              coherence_score:    coherence_score(threads),
+              gap_count:          gap_count,
+              full:               full?,
+              empty:              empty?,
+              fraying:            fraying?(threads),
+              masterwork:         masterwork?(threads),
+              thread_ids:         @thread_ids.dup,
+              created_at:         @created_at
             }
           end
 

@@ -9,6 +9,14 @@ module Legion
                       :color, :created_at, :tapestry_id
           attr_accessor :strength
 
+          COLOR_MAP = {
+            experience: :gold,
+            belief:     :silver,
+            memory:     :blue,
+            emotion:    :crimson,
+            narrative:  :violet
+          }.freeze
+
           def initialize(thread_type:, domain:, content:,
                          strength: nil, color: nil)
             validate_thread_type!(thread_type)
@@ -85,14 +93,6 @@ module Legion
           def default_color(type)
             COLOR_MAP.fetch(type.to_sym, :grey)
           end
-
-          COLOR_MAP = {
-            experience: :gold,
-            belief:     :silver,
-            memory:     :blue,
-            emotion:    :crimson,
-            narrative:  :violet
-          }.freeze
 
           def validate_thread_type!(val)
             return if Constants::THREAD_TYPES.include?(val.to_sym)
